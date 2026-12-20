@@ -61,6 +61,7 @@ python3 -X utf8 -m contest --open-browser
 在仓库根目录创建虚拟环境。Windows 用 `py -3.13 -m venv .venv` 后运行 `.\.venv\Scripts\Activate.ps1`，macOS 或 Linux 用 `python3 -m venv .venv` 后运行 `source .venv/bin/activate`。
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt -r requirements-office.txt
 npm ci
 npx playwright install chromium

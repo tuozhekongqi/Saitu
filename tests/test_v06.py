@@ -131,8 +131,17 @@ class ProtocolTests(unittest.TestCase):
         # Bind to known loopback test port only; no generated/untrusted code executed here.
         with tempfile.TemporaryDirectory() as d:
             p=Path(d);(p/'app.py').write_text('from http.server import BaseHTTPRequestHandler,HTTPServer\nclass H(BaseHTTPRequestHandler):\n def do_GET(self):\n  self.send_response(200);self.end_headers();self.wfile.write(b\'{"ok":true}\')\nHTTPServer(("127.0.0.1",18080),H).serve_forever()\n');cmd=protocol_argv('http',[sys.executable,'app.py']);cmd[0]=sys.executable
-            r=subprocess.run(cmd,cwd=p,input=json.dumps([{'method':'GET','path':'/health'}]),capture_output=True,text=True,timeout=12)
-            self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout),[{'status':200,'body':{'ok':True}}])
+            def run_case():
+                return subprocess.run(cmd,cwd=p,input=json.dumps([{'method':'GET','path':'/health'}]),
+                                      capture_output=True,text=True,timeout=12)
+            with socket.create_server(('127.0.0.1', 18080)):
+                blocked = run_case()
+                self.assertNotEqual(blocked.returncode, 0)
+                self.assertIn('SAITU_DIAGNOSTIC:server_not_ready', blocked.stderr)
+            for _ in range(2):
+                r = run_case()
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(json.loads(r.stdout), [{'status':200,'body':{'ok':True}}])
     def test_protocol_expected_stays_host_side(self):
         from contest.protocol_eval import evaluate_protocol
         with tempfile.TemporaryDirectory() as d:

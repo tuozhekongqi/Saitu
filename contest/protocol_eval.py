@@ -44,9 +44,10 @@ stderr_lock=threading.Lock()
 stderr_tail=bytearray()
 stderr_size=0
 env=dict(os.environ,PORT='18080',HOST='127.0.0.1',PYTHONDONTWRITEBYTECODE='1')
-with socket.socket() as probe:
- try:probe.bind(('127.0.0.1',18080))
- except OSError:raise SystemExit('SAITU_DIAGNOSTIC:server_not_ready')
+# Match the HTTP server's POSIX TIME_WAIT handling, but reject a live listener.
+try:
+ with socket.create_server(('127.0.0.1',18080)):pass
+except OSError:raise SystemExit('SAITU_DIAGNOSTIC:server_not_ready')
 database=tempfile.TemporaryDirectory()
 env['SAITU_APP_DB']=os.path.join(database.name,'case.sqlite3')
 p=subprocess.Popen(cmd,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,bufsize=0,env=env)
