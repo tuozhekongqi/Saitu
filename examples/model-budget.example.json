@@ -1,0 +1,20 @@
+{
+  "monthly_usd": 0,
+  "research_usd": 0,
+  "prices": [
+    {
+      "base": "https://example.invalid/v1",
+      "model": "REPLACE_WITH_ACTUAL_MODEL",
+      "version": "REPLACE_WITH_PRICE_SOURCE_AND_DATE",
+      "input_usd_per_million": 0,
+      "output_usd_per_million": 0,
+      "max_input_tokens": 8192,
+      "max_output_tokens": 2048
+    }
+  ],
+  "routing": {
+    "models": [
+      "REPLACE_WITH_ACTUAL_MODEL"
+    ]
+  }
+}

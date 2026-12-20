@@ -1,0 +1,7 @@
+[
+  {"id":"research","kind":"research","goal":"核对已批准的需求与公开资料，提交引用清单。","depends_on":[]},
+  {"id":"design","kind":"design","goal":"提交架构说明、接口与验收合同草稿。","depends_on":["research"]},
+  {"id":"build","kind":"development","goal":"实现已批准的方案，记录版本和费用。","depends_on":["design"]},
+  {"id":"evaluate","kind":"evaluation","goal":"独立运行冻结的验收合同，报告失败与通过项。","depends_on":["build"]},
+  {"id":"materials","kind":"materials","goal":"基于实测证据编制材料并提交总审。","depends_on":["evaluate"]}
+]

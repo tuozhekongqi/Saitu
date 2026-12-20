@@ -1,0 +1,16 @@
+{
+  "profiles": [
+    {
+      "base": "http://127.0.0.1:49133/v1",
+      "model": "saitu-qwen3-4b",
+      "structured": "llama",
+      "context_tokens": 16384,
+      "max_output_tokens": 1700,
+      "version": "llama-b12774-qwen3-4b",
+      "output_tokens_per_second": 8,
+      "first_token_seconds": 65,
+      "stream_idle_seconds": 30,
+      "staged_generation": true
+    }
+  ]
+}

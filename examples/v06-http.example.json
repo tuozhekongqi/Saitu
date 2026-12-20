@@ -1,0 +1,6 @@
+{
+  "image":"python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol":"http",
+  "argv":["python","app.py"],
+  "cases":[{"id":"health","input":[{"method":"GET","path":"/health"}],"expected":[{"status":200,"body":{"ok":true}}]}]
+}

@@ -1,0 +1,63 @@
+{
+  "project_id": "REPLACE_WITH_APPROVED_PROJECT_ID",
+  "spec_hash": "REPLACE_WITH_APPROVED_SPEC_HASH",
+  "image": "python@sha256:REPLACE_WITH_LOCALLY_AVAILABLE_TRUSTED_IMAGE_DIGEST",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "attempts": 2,
+  "cases": [
+    {
+      "id": "sum-normal",
+      "input": {
+        "numbers": [
+          2,
+          3
+        ]
+      },
+      "expected": {
+        "sum": 5
+      }
+    },
+    {
+      "id": "sum-empty",
+      "input": {
+        "numbers": []
+      },
+      "expected": {
+        "sum": 0
+      }
+    },
+    {
+      "id": "sum-negative",
+      "input": {
+        "numbers": [
+          -4,
+          2
+        ]
+      },
+      "expected": {
+        "sum": -2
+      }
+    }
+  ],
+  "difficulty": "complex",
+  "holdout_cases": [
+    {
+      "id": "holdout-positive-negative",
+      "input": {
+        "numbers": [
+          7,
+          -3,
+          2
+        ]
+      },
+      "expected": {
+        "sum": 6
+      }
+    }
+  ],
+  "strategy": "incremental",
+  "task_type": "algorithm"
+}

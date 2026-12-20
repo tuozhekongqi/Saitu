@@ -1,0 +1,22 @@
+name: 开发任务
+description: 提出一个具体改进并定义验收方法
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 谁遇到了什么问题
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 计划改动和范围
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: 示例输入、期望结果和边界情况
+    validations:
+      required: true

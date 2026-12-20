@@ -1,0 +1,10 @@
+{
+  "name": "contest-assistant-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser validation runtime for the local AI contest workbench",
+  "engines": {"node": ">=22"},
+  "scripts": {"test:browser": "node --test tests/browser-verifier.test.mjs"},
+  "dependencies": {"playwright": "1.61.1"}
+}

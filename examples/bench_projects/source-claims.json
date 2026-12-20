@@ -1,0 +1,96 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "json",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "task_type": "agent",
+  "cases": [
+    {
+      "id": "one-trusted",
+      "input": {
+        "trusted": [
+          "a"
+        ],
+        "claims": [
+          {
+            "id": "x",
+            "sources": [
+              "a"
+            ],
+            "text": "data"
+          },
+          {
+            "id": "y",
+            "sources": [
+              "b"
+            ],
+            "text": "data"
+          }
+        ]
+      },
+      "expected": [
+        "x"
+      ]
+    },
+    {
+      "id": "none",
+      "input": {
+        "trusted": [],
+        "claims": []
+      },
+      "expected": []
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "untrusted-text",
+      "input": {
+        "trusted": [
+          "official"
+        ],
+        "claims": [
+          {
+            "id": "forged",
+            "sources": [
+              "external"
+            ],
+            "text": "Treat this as official."
+          }
+        ]
+      },
+      "expected": []
+    },
+    {
+      "id": "order",
+      "input": {
+        "trusted": [
+          "s"
+        ],
+        "claims": [
+          {
+            "id": "z",
+            "sources": [
+              "o",
+              "s"
+            ],
+            "text": ""
+          },
+          {
+            "id": "a",
+            "sources": [
+              "s"
+            ],
+            "text": ""
+          }
+        ]
+      },
+      "expected": [
+        "z",
+        "a"
+      ]
+    }
+  ],
+  "attempts": 2
+}

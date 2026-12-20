@@ -1,0 +1,142 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "http",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "task_type": "frontend",
+  "cases": [
+    {
+      "id": "english",
+      "input": [
+        {
+          "method": "GET",
+          "path": "/en",
+          "response": "html"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "lang": "en",
+            "title": "Intake",
+            "headings": [
+              "Intake"
+            ],
+            "labels": [
+              "Display name"
+            ],
+            "forms": [
+              {
+                "action": "/intake",
+                "method": "post"
+              }
+            ],
+            "viewport": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "input": [
+        {
+          "method": "GET",
+          "path": "/zh",
+          "response": "html"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "lang": "zh-CN",
+            "title": "登记",
+            "headings": [
+              "登记"
+            ],
+            "labels": [
+              "显示名"
+            ],
+            "forms": [
+              {
+                "action": "/intake",
+                "method": "post"
+              }
+            ],
+            "viewport": true
+          }
+        }
+      ]
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "english-query",
+      "input": [
+        {
+          "method": "GET",
+          "path": "/en?source=mobile",
+          "response": "html"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "lang": "en",
+            "title": "Intake",
+            "headings": [
+              "Intake"
+            ],
+            "labels": [
+              "Display name"
+            ],
+            "forms": [
+              {
+                "action": "/intake",
+                "method": "post"
+              }
+            ],
+            "viewport": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "chinese-query",
+      "input": [
+        {
+          "method": "GET",
+          "path": "/zh?source=landing",
+          "response": "html"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "lang": "zh-CN",
+            "title": "登记",
+            "headings": [
+              "登记"
+            ],
+            "labels": [
+              "显示名"
+            ],
+            "forms": [
+              {
+                "action": "/intake",
+                "method": "post"
+              }
+            ],
+            "viewport": true
+          }
+        }
+      ]
+    }
+  ],
+  "attempts": 2
+}

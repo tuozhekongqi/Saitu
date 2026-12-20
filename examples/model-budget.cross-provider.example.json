@@ -1,0 +1,12 @@
+{
+  "monthly_usd": 0,
+  "research_usd": 0,
+  "prices": [
+    {"base":"https://provider-a.example.invalid/v1","model":"REPLACE_A","version":"REPLACE_PRICE_SOURCE_AND_DATE_A","input_usd_per_million":0,"output_usd_per_million":0,"max_input_tokens":16384,"max_output_tokens":2048},
+    {"base":"https://provider-b.example.invalid/v1","model":"REPLACE_B","version":"REPLACE_PRICE_SOURCE_AND_DATE_B","input_usd_per_million":0,"output_usd_per_million":0,"max_input_tokens":16384,"max_output_tokens":2048}
+  ],
+  "routing":{"profiles":[
+    {"base":"https://provider-a.example.invalid/v1","model":"REPLACE_A","key_env":"SAITU_PROVIDER_A"},
+    {"base":"https://provider-b.example.invalid/v1","model":"REPLACE_B","key_env":"SAITU_PROVIDER_B"}
+  ]}
+}

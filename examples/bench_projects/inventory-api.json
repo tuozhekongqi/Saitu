@@ -1,0 +1,169 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "http",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "cases": [
+    {
+      "id": "replay",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "body": {
+            "id": "a",
+            "delta": 5
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/events",
+          "body": {
+            "id": "a",
+            "delta": 5
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/inventory"
+        }
+      ],
+      "expected": [
+        {
+          "status": 201,
+          "body": {
+            "stock": 5,
+            "duplicate": false
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 5,
+            "duplicate": true
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "overdraft",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "body": {
+            "id": "a",
+            "delta": -1
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/inventory"
+        }
+      ],
+      "expected": [
+        {
+          "status": 409,
+          "body": {
+            "error": "insufficient_stock"
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 0
+          }
+        }
+      ]
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "conflict",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "body": {
+            "id": "b",
+            "delta": 3
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/events",
+          "body": {
+            "id": "b",
+            "delta": 4
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/inventory"
+        }
+      ],
+      "expected": [
+        {
+          "status": 201,
+          "body": {
+            "stock": 3,
+            "duplicate": false
+          }
+        },
+        {
+          "status": 409,
+          "body": {
+            "error": "id_conflict"
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "invalid",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/events",
+          "body": {
+            "id": "b",
+            "delta": true
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/missing"
+        }
+      ],
+      "expected": [
+        {
+          "status": 400,
+          "body": {
+            "error": "invalid_event"
+          }
+        },
+        {
+          "status": 404,
+          "body": {
+            "error": "not_found"
+          }
+        }
+      ]
+    }
+  ],
+  "attempts": 2,
+  "strategy": "incremental"
+}

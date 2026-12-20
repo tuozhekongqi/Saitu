@@ -1,0 +1,2 @@
+# Table merge reference
+Run `python app.py` with one JSON object on stdin and obtain one JSON object on stdout. Rows/cols are 1–100; each rectangle is zero-based r,c, positive rs,cs and text. Expand text into each occupied position, leave holes null. Reject overlaps with error=overlap and malformed/out-of-bounds rectangles with error=invalid. Public synthetic competition-shaped task, not official table-recognition data.

@@ -1,0 +1,6 @@
+[
+  {"role":"official","url":"https://example.invalid/official"},
+  {"role":"past_work","url":"https://example.invalid/past-work"},
+  {"role":"competitor","url":"https://example.invalid/competitor"},
+  {"role":"dataset","url":"https://example.invalid/dataset"}
+]

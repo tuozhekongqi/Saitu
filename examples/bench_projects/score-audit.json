@@ -1,0 +1,76 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "sql",
+  "argv": [
+    "query.sql"
+  ],
+  "cases": [
+    {
+      "id": "rank",
+      "input": {
+        "setup": "CREATE TABLE submissions(team TEXT,points INTEGER,valid INTEGER);INSERT INTO submissions VALUES ('B',5,1),('A',3,1),('A',2,1),('C',99,0);",
+        "params": {
+          "minimum": 1
+        }
+      },
+      "expected": [
+        [
+          "A",
+          5
+        ],
+        [
+          "B",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "input": {
+        "setup": "CREATE TABLE submissions(team TEXT,points INTEGER,valid INTEGER);",
+        "params": {
+          "minimum": 0
+        }
+      },
+      "expected": []
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "threshold",
+      "input": {
+        "setup": "CREATE TABLE submissions(team TEXT,points INTEGER,valid INTEGER);INSERT INTO submissions VALUES ('A',3,1),('B',4,1),('C',9,0);",
+        "params": {
+          "minimum": 4
+        }
+      },
+      "expected": [
+        [
+          "B",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "signed",
+      "input": {
+        "setup": "CREATE TABLE submissions(team TEXT,points INTEGER,valid INTEGER);INSERT INTO submissions VALUES ('B',7,1),('B',-3,1),('A',3,1);",
+        "params": {
+          "minimum": -1
+        }
+      },
+      "expected": [
+        [
+          "B",
+          4
+        ],
+        [
+          "A",
+          3
+        ]
+      ]
+    }
+  ],
+  "attempts": 2,
+  "strategy": "incremental"
+}

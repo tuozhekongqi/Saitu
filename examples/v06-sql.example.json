@@ -1,0 +1,6 @@
+{
+  "image":"python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol":"sql",
+  "argv":["query.sql"],
+  "cases":[{"id":"sum","input":{"setup":"CREATE TABLE t(n); INSERT INTO t VALUES (1),(2);"},"expected":[[3]]}]
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>赛途 · 多文件研发</title><link rel="icon" href="/saitu-mark.svg"><link rel="stylesheet" href="/styles.css"><script type="module" src="/multifile.js"></script></head>
+<body><main class="main-stack" style="max-width:960px;margin:24px auto;padding:16px;overflow-wrap:anywhere"><a id="back" href="/">返回研发项目</a><h1>多文件研发工作台</h1><p id="notice-p0" role="status" aria-live="polite"></p><section class="doc-section"><h2 id="project-name">读取项目…</h2><p id="project-state"></p><p id="project-guide"></p><form id="contract-builder" class="field-stack">
+<p id="runner-hint" class="muted"></p><label for="builder-image">已批准的 Docker 镜像</label><input id="builder-image" required placeholder="python@sha256:…">
+<label><input type="checkbox" id="allow-paid-draft">允许按项目预算调用已配置的付费模型起草合同</label>
+<button class="btn" id="draft-local" type="button" disabled>从已批准需求起草合同</button>
+<details id="draft-details" hidden><summary>核对草案、依据与独立样本</summary><pre id="draft-content" style="white-space:pre-wrap"></pre></details>
+<details id="manual-contract"><summary>手动编写命令行文本用例</summary>
+<label for="builder-file">Python 入口文件</label><input id="builder-file" value="app.py" required>
+<label for="builder-limit">候选次数上限</label><select id="builder-limit"><option>1</option><option selected>2</option><option>3</option></select>
+<fieldset><legend>公开用例</legend><label for="builder-input">输入</label><input id="builder-input" required>
+<label for="builder-expect">预期输出</label><input id="builder-expect" required></fieldset>
+<fieldset><legend>最终保留用例</legend><label for="builder-held-input">保留输入</label><input id="builder-held-input" required>
+<label for="builder-held-expect">保留预期输出</label><input id="builder-held-expect" required></fieldset>
+<p>此表单把输入和输出作为文本值。数字、对象、多用例和 HTTP 合同可通过高级导入填写。</p>
+<button class="btn" id="builder-preview" type="submit" disabled>检查并预览合同</button></details>
+<p id="builder-summary" role="status"></p><button class="btn primary" id="builder-save" type="button" disabled>保存已预览合同</button>
+</form><details><summary>高级设置 · 导入 JSON 合同</summary><form id="prepare" class="field-stack"><label for="contract-file">研发合同 JSON（固定镜像、入口、独立测试）</label><input type="file" id="contract-file" accept=".json,application/json" required><button class="btn primary" id="prepare-btn" disabled>导入并保存合同</button></form></details><p>查看合同摘要并批准后才会收费执行。Docker 缺失时停止，不在宿主机执行生成代码。</p></section><section class="doc-section"><h2>研发版本与证据</h2><button class="btn" type="button" id="refresh">刷新</button><div id="runs"></div></section></main><p><a id="schedule-link" href="/engineering">研发调度与版本管理</a></p></body></html>

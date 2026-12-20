@@ -1,0 +1,26 @@
+# Example for dedicated Linux control host, not a public HTTP service.
+# Provision user saitu, /opt/saitu and /var/lib/saitu first.
+[Unit]
+Description=Saitu local competition research workbench
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=saitu
+Group=saitu
+WorkingDirectory=/opt/saitu
+ExecStart=/opt/saitu/.venv/bin/python -m contest --data /var/lib/saitu --port 4180 --worker-port 4181
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+RuntimeDirectory=saitu-evaluation
+RuntimeDirectoryMode=0700
+Environment=SAITU_DOCKER_SNAPSHOT_DIR=/run/saitu-evaluation
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/saitu
+[Install]
+WantedBy=multi-user.target

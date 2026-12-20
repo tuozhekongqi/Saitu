@@ -1,0 +1,25 @@
+{
+  "monthly_usd": 10000,
+  "research_usd": 1000,
+  "routing": {"models": ["deepseek-flash"]},
+  "prices": [
+    {
+      "base": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "version": "v4.1-flash-1017-peak-cache-miss-20261213",
+      "input_usd_per_million": 0.30,
+      "output_usd_per_million": 1.20,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 16384
+    },
+    {
+      "base": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "version": "v4.1-flash-1017-peak-cache-miss-20261213",
+      "input_usd_per_million": 0.30,
+      "output_usd_per_million": 1.20,
+      "max_input_tokens": 262144,
+      "max_output_tokens": 16384
+    }
+  ]
+}

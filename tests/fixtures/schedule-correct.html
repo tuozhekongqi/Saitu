@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>验证器测试夹具 — 非模型产物</title>
+<style>body{font-family:sans-serif;margin:16px}textarea{display:block;box-sizing:border-box;width:100%;height:200px}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<h1>验证器测试夹具</h1>
+<p>此页面仅用于验证独立验收器，不能作为真实模型研发证据。</p>
+<label for="courses-input">课程 JSON</label><textarea id="courses-input">[]</textarea>
+<button id="analyze">检查</button><pre id="results" aria-live="polite"></pre>
+<script>
+window.analyzeCourses = function (items) {
+  const fail = () => ({valid:false,conflicts:[],errors:['无效课程输入']});
+  if (!Array.isArray(items) || items.length > 200) return fail();
+  const seen = new Set();
+  const pattern = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+  for (const c of items) {
+    if (!c || Array.isArray(c) || typeof c !== 'object' || typeof c.id !== 'string' || c.id.length === 0 || seen.has(c.id)
+      || typeof c.name !== 'string' || !Number.isInteger(c.day) || c.day < 1 || c.day > 7
+      || typeof c.start !== 'string' || typeof c.end !== 'string' || c.start.length!==5 || c.end.length!==5 || !pattern.test(c.start) || !pattern.test(c.end) || c.start >= c.end) return fail();
+    seen.add(c.id);
+  }
+  const pairs = [];
+  const ordered = [...items].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  for (let i=0;i<ordered.length;i++) for(let j=i+1;j<ordered.length;j++) {
+    const a=ordered[i],b=ordered[j];
+    if(a.day===b.day && a.start < b.end && b.start < a.end) pairs.push({a:a.id,b:b.id});
+  }
+  return {valid:true,conflicts:pairs,errors:[]};
+};
+document.getElementById('analyze').onclick = function () {
+  const output = document.getElementById('results');
+  try { output.textContent = JSON.stringify(window.analyzeCourses(JSON.parse(document.getElementById('courses-input').value)),null,2); }
+  catch { output.textContent='JSON 格式无效'; }
+};
+</script>
+</html>

@@ -1,0 +1,30 @@
+{
+  "profiles": [
+    {
+      "base": "https://api.deepseek.com/v1",
+      "model": "deepseek-flash",
+      "version": "saitu-integrated-20261213",
+      "structured": "none",
+      "context_tokens": 327680,
+      "max_output_tokens": 16384,
+      "first_token_seconds": 120,
+      "stream_idle_seconds": 75,
+      "http_components": true,
+      "project_modules": true,
+      "module_decode": true
+    },
+    {
+      "base": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "version": "saitu-integrated-20261213",
+      "structured": "none",
+      "context_tokens": 327680,
+      "max_output_tokens": 16384,
+      "first_token_seconds": 120,
+      "stream_idle_seconds": 75,
+      "http_components": true,
+      "project_modules": true,
+      "module_decode": true
+    }
+  ]
+}

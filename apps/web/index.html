@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>赛途 · 研发项目</title>
+  <link rel="icon" href="/saitu-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到项目详情</a>
+
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+<div class="workbench-shell">
+  <nav class="side-col" id="side-col" aria-labelledby="page-title">
+    <div class="side-head">
+      <h1 id="page-title" class="section-title">研发项目</h1>
+      <button type="button" class="btn sm intent-ctrl" id="new-btn" disabled>新建项目</button>
+    </div>
+    <div class="side-filters" id="proj-filters" role="tablist" aria-label="项目状态">
+      <button type="button" class="filter-tab" role="tab" data-filter="all" aria-selected="true">全部</button>
+      <button type="button" class="filter-tab" role="tab" data-filter="active" aria-selected="false">进行中</button>
+      <button type="button" class="filter-tab" role="tab" data-filter="done" aria-selected="false">已完成</button>
+    </div>
+    <ul id="list" class="opp-list"></ul>
+  </nav>
+
+  <main id="main" class="main-stack" tabindex="-1"></main>
+</div>
+
+<dialog id="create-dlg" class="compact-dlg" aria-labelledby="create-h">
+  <form id="create-form" method="dialog" novalidate>
+    <div class="dialog-head">
+      <h2 id="create-h" class="section-title">新建参赛项目</h2>
+      <button type="button" class="icon-close" data-close aria-label="关闭">
+        <span class="reicon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"/>
+            <path d="M9.17 14.83L14.83 9.17"/><path d="M14.83 14.83L9.17 9.17"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+    <label class="form-field" for="f-opp">关联赛事
+      <select id="f-opp" aria-label="关联赛事">
+        <option value="">自由命题</option>
+      </select>
+    </label>
+    <label class="form-field" for="f-title">项目名称
+      <input id="f-title" name="title" maxlength="80" autocomplete="off" placeholder="例如：校园无障碍避雨导航助手">
+    </label>
+    <label class="form-field" for="f-objective">参赛构想
+      <textarea id="f-objective" name="objective" rows="3" maxlength="2000" placeholder="简述核心功能、目标用户与解决的实际场景问题"></textarea>
+    </label>
+    <p id="create-err" class="err" role="alert"></p>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost" data-close>取消</button>
+      <button type="submit" class="btn primary" id="create-ok">创建待审核项目</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

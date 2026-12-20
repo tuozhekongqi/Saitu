@@ -1,0 +1,92 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "json",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "task_type": "algorithm",
+  "cases": [
+    {
+      "id": "touch",
+      "input": [
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": []
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "nested",
+      "input": [
+        [
+          -7,
+          -1
+        ],
+        [
+          -6,
+          -5
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          -7,
+          -1
+        ]
+      ]
+    },
+    {
+      "id": "separate",
+      "input": [
+        [
+          8,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    }
+  ],
+  "attempts": 2
+}

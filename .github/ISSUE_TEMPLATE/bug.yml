@@ -1,0 +1,24 @@
+name: 报告问题
+description: 提供可复现的异常行为，敏感问题请使用私密安全报告
+labels: ["bug"]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 版本和环境
+      placeholder: "提交号、操作系统、Python 和浏览器版本"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最短复现步骤
+      description: 仅使用虚构数据，移除个人信息和密钥。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 预期行为和实际结果
+    validations:
+      required: true

@@ -1,0 +1,109 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "http",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "task_type": "backend",
+  "cases": [
+    {
+      "id": "initial",
+      "input": [
+        {
+          "method": "GET",
+          "path": "/note"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "text": "",
+            "revision": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "write",
+      "input": [
+        {
+          "method": "PUT",
+          "path": "/note",
+          "body": {
+            "text": "a",
+            "revision": 0
+          }
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "text": "a",
+            "revision": 1
+          }
+        }
+      ]
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "stale",
+      "input": [
+        {
+          "method": "PUT",
+          "path": "/note",
+          "body": {
+            "text": "b",
+            "revision": 2
+          }
+        }
+      ],
+      "expected": [
+        {
+          "status": 409,
+          "body": {
+            "text": "",
+            "revision": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty-update",
+      "input": [
+        {
+          "method": "PUT",
+          "path": "/note",
+          "body": {
+            "text": "",
+            "revision": 0
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/note"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "text": "",
+            "revision": 1
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "text": "",
+            "revision": 1
+          }
+        }
+      ]
+    }
+  ],
+  "attempts": 2
+}

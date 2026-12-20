@@ -1,0 +1,14 @@
+{
+  "image": "python@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "argv": ["python", "app.py"],
+  "protocol": "json",
+  "strategy": "collaborative",
+  "task_type": "algorithm",
+  "attempts": 2,
+  "scopes": [
+    {"id": "logic", "goal": "Implement sum_numbers(values) in logic.py; accept list of signed integers and return sum.", "paths": ["logic.py"]},
+    {"id": "entry", "goal": "Read JSON integer list from stdin, call logic.sum_numbers, print JSON result; document execution.", "paths": ["app.py", "README.md"]}
+  ],
+  "cases": [{"id": "normal", "input": [1, 2], "expected": 3}],
+  "holdout_cases": [{"id": "negative", "input": [-2, 1], "expected": -1}]
+}

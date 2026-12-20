@@ -1,0 +1,46 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "json",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "task_type": "repair",
+  "cases": [
+    {
+      "id": "null",
+      "input": {
+        "amount": null,
+        "default": 9
+      },
+      "expected": 9
+    },
+    {
+      "id": "zero",
+      "input": {
+        "amount": 0,
+        "default": 9
+      },
+      "expected": 0
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "false",
+      "input": {
+        "amount": false,
+        "default": 14
+      },
+      "expected": false
+    },
+    {
+      "id": "signed",
+      "input": {
+        "amount": -4,
+        "default": 7
+      },
+      "expected": -4
+    }
+  ],
+  "attempts": 2
+}

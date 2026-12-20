@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>赛途 · 赛事雷达</title>
+  <link rel="icon" href="/saitu-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/discovery.js"></script>
+</head>
+<body>
+<a class="skip" href="#filter">跳到比赛筛选</a>
+
+<main class="wrap main-content" id="main" tabindex="-1">
+  <div class="toolbar" role="region" aria-label="筛选与检索">
+    <div class="toolbar-left">
+      <h1 id="page-title" class="section-title">赛事雷达</h1>
+      <div class="filter-tabs" role="tablist" aria-label="状态视图">
+        <button type="button" class="filter-tab" role="tab" data-view="all" aria-selected="true">全部 <span class="tab-count" id="count-all">0</span></button>
+        <button type="button" class="filter-tab" role="tab" data-view="open" aria-selected="false"><i class="dot open"></i>报名中 <span class="tab-count" id="count-open">0</span></button>
+        <button type="button" class="filter-tab" role="tab" data-view="unknown" aria-selected="false">待核实 <span class="tab-count" id="count-unknown">0</span></button>
+        <button type="button" class="filter-tab" role="tab" data-view="saved" id="saved" aria-selected="false">已备赛 <span class="tab-count" id="count-saved">0</span></button>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="sort-box">
+        <select id="sort-mode" aria-label="排序方式">
+          <option value="smart">智能推荐</option>
+          <option value="deadline">即将截止</option>
+          <option value="recent">最新同步</option>
+        </select>
+      </div>
+
+      <form class="search-field" id="find-form" aria-label="检索赛事">
+        <span class="reicon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11.5" cy="11.5" r="9.5"/>
+            <path d="M18.5 18.5L22 22"/>
+          </svg>
+        </span>
+        <input id="query" maxlength="4096" placeholder="搜索当前列表，或输入全网检索词" aria-label="搜索或粘贴公告链接">
+        <button type="submit" class="inline-find intent-ctrl">全网深搜</button>
+      </form>
+
+      <button type="button" class="btn-primary" id="filter">
+        <span class="reicon sync-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.3333 17L14.3333 19.9999L11.3333 22.9999"/>
+            <path d="M6.2067 6.0067C4.6365 7.5217 3.6667 9.6478 3.6667 12C3.6667 16.6026 7.4 20.3333 12 20.3333C12.8 20.3333 13.56 20.2213 14.2933 20.0133"/>
+            <path d="M12.6666 7L9.6666 4L12.6666 1"/>
+            <path d="M17.7925 17.9916C19.3528 16.4766 20.3333 14.3512 20.3333 12C20.3333 7.3973 16.6 3.6667 12 3.6667C11.2267 3.6667 10.48 3.7719 9.7733 3.9679"/>
+          </svg>
+        </span>
+        <span>刷新筛选</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="progress" class="progress-banner" hidden>
+    <progress id="progress-bar" max="100" value="8"></progress>
+    <span id="progress-text">正在刷新…</span>
+    <button type="button" id="stop" class="btn-quiet">停止</button>
+  </div>
+  <p id="feedback" class="feedback-line" role="status" aria-live="polite"></p>
+  <div id="notes" class="issue-notes"></div>
+
+  <section aria-label="比赛列表">
+    <div id="find-banner" class="find-banner" hidden>
+      <span id="find-banner-text" class="muted"></span>
+      <button type="button" class="btn-quiet" id="exit-find">返回全部赛事</button>
+    </div>
+    <div id="candidates" class="cards-rich"></div>
+
+    <details id="compact-section" class="fold-row compact-section" hidden>
+      <summary></summary>
+      <div id="compact-candidates" class="cards-compact"></div>
+    </details>
+
+    <details id="excluded" class="fold-row" style="margin-top:48px" hidden>
+      <summary></summary>
+      <div class="excluded-list"></div>
+    </details>
+  </section>
+</main>
+</body>
+</html>

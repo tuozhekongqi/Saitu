@@ -1,0 +1,127 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "json",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "cases": [
+    {
+      "id": "merge",
+      "input": {
+        "rows": 2,
+        "cols": 3,
+        "cells": [
+          {
+            "r": 0,
+            "c": 0,
+            "rs": 1,
+            "cs": 2,
+            "text": "Header"
+          },
+          {
+            "r": 1,
+            "c": 0,
+            "rs": 1,
+            "cs": 1,
+            "text": "A"
+          }
+        ]
+      },
+      "expected": {
+        "grid": [
+          [
+            "Header",
+            "Header",
+            null
+          ],
+          [
+            "A",
+            null,
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "id": "overlap",
+      "input": {
+        "rows": 2,
+        "cols": 2,
+        "cells": [
+          {
+            "r": 0,
+            "c": 0,
+            "rs": 2,
+            "cs": 2,
+            "text": "a"
+          },
+          {
+            "r": 1,
+            "c": 1,
+            "rs": 1,
+            "cs": 1,
+            "text": "b"
+          }
+        ]
+      },
+      "expected": {
+        "error": "overlap"
+      }
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "bounds",
+      "input": {
+        "rows": 1,
+        "cols": 1,
+        "cells": [
+          {
+            "r": 0,
+            "c": 0,
+            "rs": 1,
+            "cs": 2,
+            "text": "X"
+          }
+        ]
+      },
+      "expected": {
+        "error": "invalid"
+      }
+    },
+    {
+      "id": "empty-text",
+      "input": {
+        "rows": 1,
+        "cols": 2,
+        "cells": [
+          {
+            "r": 0,
+            "c": 0,
+            "rs": 1,
+            "cs": 1,
+            "text": ""
+          },
+          {
+            "r": 0,
+            "c": 1,
+            "rs": 1,
+            "cs": 1,
+            "text": "表"
+          }
+        ]
+      },
+      "expected": {
+        "grid": [
+          [
+            "",
+            "表"
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": 2,
+  "strategy": "incremental"
+}

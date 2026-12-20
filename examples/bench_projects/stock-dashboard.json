@@ -1,0 +1,132 @@
+{
+  "image": "python@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "protocol": "http",
+  "argv": [
+    "python",
+    "app.py"
+  ],
+  "task_type": "fullstack",
+  "cases": [
+    {
+      "id": "front-and-api",
+      "input": [
+        {
+          "method": "GET",
+          "path": "/",
+          "response": "html"
+        },
+        {
+          "method": "GET",
+          "path": "/api/stock"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "lang": "en",
+            "title": "Stock dashboard",
+            "headings": [
+              "Stock dashboard"
+            ],
+            "labels": [],
+            "forms": [],
+            "viewport": true
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "restock",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/api/stock",
+          "body": {
+            "delta": 3
+          }
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "stock": 3
+          }
+        }
+      ]
+    }
+  ],
+  "holdout_cases": [
+    {
+      "id": "overdraw",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/api/stock",
+          "body": {
+            "delta": -3
+          }
+        }
+      ],
+      "expected": [
+        {
+          "status": 409,
+          "body": {
+            "stock": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "decline",
+      "input": [
+        {
+          "method": "POST",
+          "path": "/api/stock",
+          "body": {
+            "delta": 4
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/stock",
+          "body": {
+            "delta": -2
+          }
+        },
+        {
+          "method": "GET",
+          "path": "/api/stock"
+        }
+      ],
+      "expected": [
+        {
+          "status": 200,
+          "body": {
+            "stock": 4
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 2
+          }
+        },
+        {
+          "status": 200,
+          "body": {
+            "stock": 2
+          }
+        }
+      ]
+    }
+  ],
+  "attempts": 2
+}
