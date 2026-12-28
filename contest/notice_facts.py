@@ -3,10 +3,12 @@ from datetime import date
 import re
 
 _MONTHS = 'january february march april may june july august september october november december'.split()
+_MONTH_NAME = '(' + '|'.join(_MONTHS) + ')'
 _DATE = re.compile(
     r'(?:(20\d\d)\s*[年./-]\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]?'
     r'|(20\d\d)[./-](\d{1,2})[./-](\d{1,2})'
-    r'|\b(' + '|'.join(_MONTHS) + r')\s+(\d{1,2})(?:st|nd|rd|th)?(?:,\s*|\s+)(20\d\d)\b', re.I)
+    r'|\b(?:' + _MONTH_NAME + r'\s+(\d{1,2})(?:st|nd|rd|th)?(?:,\s*|\s+)'
+    r'|(\d{1,2})\s+' + _MONTH_NAME + r'\s+)(20\d\d)\b', re.I)
 _TIMING = re.compile(
     r'(?P<submission>作品提交|材料提交|提交(?:作品|材料)|交件|上传作品|提交截止|submit\b|submission deadline)'
     r'|(?P<registration>报名|注册截止|申报时间|registration|apply by|applications? (?:close|deadline))'
@@ -39,12 +41,12 @@ def _times(text, year):
             continue
         if len(dates) == 1 and not re.search(r'截止|截至|之前|以前|最晚|最后|时间|deadline|close|\bby\b|before', fragment, re.I):
             continue
-        y, m, d, ny, nm, nd, month, day, ey = dates[-1].groups()
+        y, m, d, ny, nm, nd, month, day, first_day, second_month, ey = dates[-1].groups()
         y = y or ny or ey or dates[0][1] or dates[0][4] or year
         if not y:
             continue
-        if month:
-            m, d = _MONTHS.index(month.lower()) + 1, day
+        if month or second_month:
+            m, d = _MONTHS.index((month or second_month).lower()) + 1, day or first_day
         try:
             value = date(int(y), int(m or nm), int(d or nd))
         except ValueError:
