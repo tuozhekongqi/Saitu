@@ -42,14 +42,18 @@ _SHARED_MUT_RE = re.compile(
     re.I,
 )
 _EXPORT_TO_RE = re.compile(r"(?:导出.{0,8}给|发给|交付给|供|export\s+(?:to|for)\s+)", re.I)
+# 单用户/多用户 describe the scenario, not a separate 用户 role.
 _ROLE_RE = re.compile(
-    r"(?:超级管理员|系统管理员|管理员|审核员|审批人|申请人|申请者|普通用户|用户|成员|员工|"
+    r"(?:超级管理员|系统管理员|管理员|审核员|审批人|申请人|申请者|普通用户|(?<![单多])用户|成员|员工|"
     r"客户|访客|运营|财务|主管|店长|经理|编辑|教师|老师|学生|医生|患者|商家|评委|开发者|运维|"
     r"super\s*admin|admin(?:istrator)?|reviewer|approver|applicant|member|staff|employee|"
     r"user|customer|guest|operator|finance|manager|editor|teacher|student|doctor|patient|"
     r"merchant|judge|developer|owner)",
     re.I,
 )
+# 编辑 can be a role (编辑可查询) or an action (查询、编辑自己的任务).
+_EDIT_PREFIX = re.compile(r"(?:可以?|(?:创建|查询|流转)[、和])\s*$")
+_EDIT_SUFFIX = re.compile(r"\s*(?:自己的|全部|[、和](?:创建|查询|流转))")
 _KIND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("conflict", re.compile(r"(?:只(?:能|允许|可)(?:一|1)人|互斥|并发|抢占|超卖|重复提交|防重|不得重复|先到先得|同时(?:认领|提交|预约)|mutex|concurrent|double[- ]book|overbook|exclusive)", re.I)),
     ("permission", re.compile(r"(?:权限|授权|角色|鉴权|越权|审批|审核|仅限|只允许(?:管理员|用户|员工)|禁止非|登录|隔离|只读|rbac|acl|permission|authoriz|role|auth|approv|forbid|read[- ]only|access\s+control|only\s+admin)", re.I)),
@@ -127,11 +131,14 @@ def plan_intent(objective: str) -> dict:
     seen_roles: set[str] = set()
     for m in _ROLE_RE.finditer(raw):
         token = m.group(0).strip()
+        prefix = raw[max(0, m.start() - 14) : m.start()]
+        if token == "编辑" and (_EDIT_PREFIX.search(prefix) or _EDIT_SUFFIX.match(raw, m.end())):
+            continue
         key = token.lower()
         if key not in seen_roles and len(roles) < 5:
             seen_roles.add(key)
             roles.append(token)
-        if not _EXPORT_TO_RE.search(raw[max(0, m.start() - 14) : m.start()]):
+        if not _EXPORT_TO_RE.search(prefix):
             actor_roles.add(key)
 
     rules: list[dict[str, str]] = []
