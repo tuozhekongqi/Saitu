@@ -17,6 +17,7 @@ from contest.component_library import archive, modules
 from contest.store import Store, FlowError, encoded
 from contest.business_spec import validate_design
 from contest.http_components import generate_components
+from contest.intent_plan import plan_intent
 
 OBJECTIVE = ('多用户设备借用系统。设备包含名称（必填）、库存（默认0）、编号（唯一）。申请单包含数量（必填）、手机号。'
              '设备对应多个申请单，关联必填。管理员审核通过后申请单从待审核变为已通过。注册角色为学生。'
@@ -86,6 +87,43 @@ class CompiledBusiness(unittest.TestCase):
                 f.pop('unique',None)
         validate_design(old,OBJECTIVE)
         self.assertIn('saitu_tx.py',modules(dict(version=1,design=old),'a'*64))
+
+    def test_export_keeps_declared_roles_and_scopes(self):
+        cases = [
+            ('多用户任务管理。任务包含标题（必填）、数量、手机号。注册角色为学生。学生可创建、查询、编辑自己的任务。',
+             '学生', '任务', ['create', 'query', 'edit'], 'own', '学生'),
+            ('稿件包含标题。编辑可查询全部稿件。',
+             '编辑', '稿件', ['query'], 'all', ''),
+            ('稿件包含标题。注册角色为编辑。编辑可编辑自己的稿件。',
+             '编辑', '稿件', ['edit'], 'own', '编辑'),
+            ('申请单包含标题。普通用户可创建自己的申请单。',
+             '普通用户', '申请单', ['create'], 'own', ''),
+            ('多用户任务管理。任务包含标题。用户可编辑、查询自己的任务。',
+             '用户', '任务', ['edit', 'query'], 'own', ''),
+        ]
+        for text, role, entity, actions, scope, registration in cases:
+            with self.subTest(text=text):
+                project = self.store.create('角色核对', objective=text, custom=True)
+                with ZipFile(BytesIO(archive(project))) as z:
+                    design = json.loads(z.read('business.json'))['design']
+                self.assertEqual(plan_intent(text)['roles'], [role])
+                self.assertEqual(design['actors'], [role])
+                execution = design['execution']
+                self.assertEqual(execution['registration'], registration)
+                self.assertEqual([(g['role'], g['entity'], g['actions'], g['scope'])
+                                  for g in execution['grants']], [(role, entity, actions, scope)])
+
+    def test_scenario_and_unscoped_actions_do_not_grant_access(self):
+        self.assertEqual(plan_intent('只允许编辑和管理员登录。')['roles'], ['编辑', '管理员'])
+        for clause, actors in [('编辑自己的任务', []), ('学生可查询、编辑任务', ['学生'])]:
+            with self.subTest(clause=clause):
+                text = '多用户任务管理。任务包含标题。' + clause + '。'
+                self.assertEqual(plan_intent(text)['route'], 'http')
+                project = self.store.create('角色核对', objective=text, custom=True)
+                design = project['proposal']['business']['design']
+                self.assertEqual(design['actors'], actors)
+                self.assertEqual(design['execution']['grants'], [])
+                self.assertEqual(design['execution']['registration'], '')
 
     def test_partial_rules_do_not_grant_state_changes(self):
         bad = OBJECTIVE.replace('设备.库存 -= 申请单.数量','未知动作')
